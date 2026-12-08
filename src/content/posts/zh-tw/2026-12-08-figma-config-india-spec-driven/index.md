@@ -254,7 +254,13 @@ Guidelines 是掛在**已發布的 design library** 上的規則檔，用 Markdo
 
 這對設計師的意義是：Guidelines 不只是給 AI 讀的。寫下來的那一刻，設計系統和實際設計稿之間的落差就會浮現。
 
-想看 Guidelines 實際長什麼樣子、AI 怎麼讀它，可以看這段 [demo 影片](https://youtu.be/MidLjQLejyE)。
+想看 Guidelines 實際長什麼樣子、AI 怎麼讀它，可以看 Figma 官方的 demo 影片：
+
+<figure class="video-embed my-6">
+  <div class="video-embed__frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/MidLjQLejyE" title="Teach Figma's agent your design system | Add guidelines to your Figma library" style="border: 0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+  </div>
+</figure>
 
 ## Code source
 
