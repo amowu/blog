@@ -85,13 +85,47 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 ### 需求散在五個地方
 
-| 來源         | 內容                                       | AI 透過 Figma MCP 讀得到嗎 |
-| ------------ | ------------------------------------------ | -------------------------- |
-| Figma frames | 長相、預設 tab 的價格                      | 讀得到                     |
-| 畫布註記     | 「預設 tab 選在 30」「點擊另開連結到表單」 | 讀得到                     |
-| Notion PRD   | 完整價格表、CTA 要連到哪個表單             | 讀不到                     |
-| Google Sheet | 其他區塊的「查看所有課程」連結             | 讀不到                     |
-| Google Drive | 課程封面、合作夥伴 logo                    | 讀不到                     |
+<div class="my-8">
+  <div class="flex justify-center">
+    <div class="rounded-lg border-2 border-violet-400 bg-violet-500/10 px-5 py-2 font-bold">🤖 AI／工程師</div>
+  </div>
+  <div class="mx-auto h-6 w-0 border-l-2 border-violet-400"></div>
+  <div class="grid gap-4 sm:grid-cols-5">
+    <div class="border-t-4 border-emerald-500 pt-2 sm:col-span-2">
+      <div class="mb-2 text-center text-sm font-bold text-emerald-500">▼ 讀得到（Figma MCP）</div>
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <div class="rounded-lg bg-emerald-500/10 p-3 ring-1 ring-emerald-500/40">
+          <div class="text-base font-bold">Figma frames</div>
+          <div class="mt-2">長相、預設 tab 的價格</div>
+          <div class="text-error mt-2">示意區的價格有錯</div>
+        </div>
+        <div class="rounded-lg bg-emerald-500/10 p-3 ring-1 ring-emerald-500/40">
+          <div class="text-base font-bold">畫布註記</div>
+          <div class="mt-2">「預設 tab 選在 30」</div>
+          <div class="mt-2">「點擊另開連結到表單」</div>
+        </div>
+      </div>
+    </div>
+    <div class="border-base-content/30 border-t-4 border-dashed pt-2 sm:col-span-3">
+      <div class="text-base-content/50 mb-2 text-center text-sm font-bold">✕ 讀不到</div>
+      <div class="grid grid-cols-3 gap-2 text-sm">
+        <div class="bg-base-content/5 text-base-content/70 ring-base-content/15 rounded-lg p-3 ring-1">
+          <div class="text-base font-bold">Notion PRD</div>
+          <div class="mt-2">完整價格表</div>
+          <div class="mt-2">CTA 要連到哪個表單</div>
+        </div>
+        <div class="bg-base-content/5 text-base-content/70 ring-base-content/15 rounded-lg p-3 ring-1">
+          <div class="text-base font-bold">Google Sheet</div>
+          <div class="mt-2">其他區塊的「查看所有課程」連結</div>
+        </div>
+        <div class="bg-base-content/5 text-base-content/70 ring-base-content/15 rounded-lg p-3 ring-1">
+          <div class="text-base font-bold">Google Drive</div>
+          <div class="mt-2">課程封面、合作夥伴 logo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 注意畫布註記那一格：它寫了「連到表單」，但沒寫是哪一份表單。意圖寫了，資料沒寫，這種情況很常見。價格表和 CTA 連結都只在 PRD 裡。
 
