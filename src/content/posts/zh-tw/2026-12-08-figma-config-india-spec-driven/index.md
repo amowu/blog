@@ -51,13 +51,25 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 把「Context for AI」這一組跟程式碼端放在一起看，會發現它們剛好一一對應：
 
-| 程式碼端（我們已經有的）     | Figma 端（Config India 2026） |
-| ---------------------------- | ----------------------------- |
-| `openspec/specs/`：行為規格  | **Figma Specs**               |
-| `DESIGN.md`：設計系統規則    | **Guidelines**                |
-| `src/components`：真正的元件 | **Code source**               |
-
-中間的 **MCP** 是兩端的橋：讓 Claude Code 這類的 agent 兩邊都讀得到、也寫得進去。
+<div class="my-8">
+  <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:gap-x-6">
+    <div class="text-sm font-bold text-sky-500">程式碼端（我們已經有的）</div>
+    <div></div>
+    <div class="text-sm font-bold text-fuchsia-500">Figma 端（Config India 2026）</div>
+    <div class="rounded-lg border-l-4 border-sky-500 bg-sky-500/10 px-3 py-2 sm:px-4"><code class="text-xs break-all sm:text-sm">openspec/specs/</code><div class="text-sm opacity-70">行為規格</div></div>
+    <div class="text-3xl leading-none text-violet-400" aria-label="對應">⟷</div>
+    <div class="flex items-center self-stretch rounded-lg border-l-4 border-fuchsia-500 bg-fuchsia-500/10 px-3 py-2 font-bold sm:px-4">Figma Specs</div>
+    <div class="rounded-lg border-l-4 border-sky-500 bg-sky-500/10 px-3 py-2 sm:px-4"><code class="text-xs break-all sm:text-sm">DESIGN.md</code><div class="text-sm opacity-70">設計系統規則</div></div>
+    <div class="text-3xl leading-none text-violet-400" aria-label="對應">⟷</div>
+    <div class="flex items-center self-stretch rounded-lg border-l-4 border-fuchsia-500 bg-fuchsia-500/10 px-3 py-2 font-bold sm:px-4">Guidelines</div>
+    <div class="rounded-lg border-l-4 border-sky-500 bg-sky-500/10 px-3 py-2 sm:px-4"><code class="text-xs break-all sm:text-sm">src/components</code><div class="text-sm opacity-70">真正的元件</div></div>
+    <div class="text-3xl leading-none text-violet-400" aria-label="對應">⟷</div>
+    <div class="flex items-center self-stretch rounded-lg border-l-4 border-fuchsia-500 bg-fuchsia-500/10 px-3 py-2 font-bold sm:px-4">Code source</div>
+  </div>
+  <div class="mt-4 rounded-lg border-2 border-dashed border-violet-400 bg-gradient-to-r from-sky-500/15 to-fuchsia-500/15 px-4 py-2 text-center">
+    🌉 <b>MCP</b><br />兩端的橋：讓 Claude Code 這類的 agent 兩邊都讀得到、也寫得進去
+  </div>
+</div>
 
 這就是我說「Figma 也在做 spec-driven」的意思：它在設計端補上了跟程式碼端同一套的 context。接下來用一個真實案例，看看這些東西實際上能不能幫上忙。
 
