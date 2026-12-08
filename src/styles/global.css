@@ -620,6 +620,19 @@
   .prose-chirpy .expressive-code pre {
     @apply bg-transparent p-0;
   }
+  /* Mermaid 圖：由 MermaidRenderer 在瀏覽器端換成 SVG。
+     畫好之前先隱藏原始碼，避免閃一下文字。 */
+  .prose-chirpy pre.mermaid {
+    @apply flex justify-center bg-transparent;
+    font-family: inherit;
+  }
+  .prose-chirpy pre.mermaid:not([data-processed]) {
+    @apply min-h-24;
+    color: transparent;
+  }
+  .prose-chirpy pre.mermaid svg {
+    @apply h-auto max-w-full;
+  }
   .prose-chirpy :not(pre) > code {
     @apply text-primary bg-base-200 rounded px-1.5 py-0.5 text-[0.9em] font-medium;
   }

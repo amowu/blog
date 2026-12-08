@@ -1,0 +1,63 @@
+---
+/**
+ * 瀏覽器端的 Mermaid 渲染器。
+ *
+ * `remarkMermaid` 會把 ```mermaid 區塊轉成 `<pre class="mermaid">`；這裡在
+ * 頁面上真的有這種元素時，才動態 import `mermaid`（會被 Vite 拆成獨立 chunk），
+ * 沒有圖的頁面只會載入這段很小的 script。
+ *
+ * - 跟著 `<html data-theme>` 選 Mermaid 主題，`theme-change` 時重畫
+ * - 支援 ClientRouter：每次 `astro:page-load` 都重新掃描
+ */
+---
+
+<script>
+  type MermaidApi = typeof import('mermaid').default;
+
+  let mermaidPromise: Promise<MermaidApi> | undefined;
+
+  function loadMermaid() {
+    mermaidPromise ??= import('mermaid').then((m) => m.default);
+    return mermaidPromise;
+  }
+
+  function isDark() {
+    return document.documentElement.getAttribute('data-theme') === 'chirpy-dark';
+  }
+
+  async function renderMermaid() {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid'));
+    if (nodes.length === 0) return;
+
+    // Mermaid 會把元素內容換成 SVG，第一次先把原始碼存起來，重畫時才拿得回來。
+    for (const el of nodes) {
+      el.dataset.source ??= el.textContent ?? '';
+    }
+
+    const mermaid = await loadMermaid();
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: isDark() ? 'dark' : 'default',
+      fontFamily: 'inherit',
+    });
+
+    for (const el of nodes) {
+      el.removeAttribute('data-processed');
+      el.textContent = el.dataset.source ?? '';
+    }
+
+    try {
+      await mermaid.run({ nodes });
+    } catch (error) {
+      console.error('[mermaid] render failed', error);
+      // 畫失敗就把原始碼露出來（CSS 只在未處理時隱藏文字）
+      for (const el of nodes) {
+        if (!el.querySelector('svg')) el.setAttribute('data-processed', 'error');
+      }
+    }
+  }
+
+  document.addEventListener('astro:page-load', renderMermaid);
+  document.addEventListener('theme-change', renderMermaid);
+</script>
