@@ -21,31 +21,31 @@ draft: true
 
 ## AI 對設計還是用猜的
 
-先補一下脈絡。之前我在公司分享過 OpenSpec（主要參考〈[SDD 規格驅動開發](https://kaochenlong.com/sdd-spec-driven-development)〉這篇文章），結論是：AI 寫完程式說「我做完了」，但常常不是我們要的。問題不在模型不夠強，而是從頭到尾沒有人定義過什麼叫「完成」。
+先補一下脈絡。之前我在公司分享過 OpenSpec（主要參考《[SDD 規格驅動開發](https://kaochenlong.com/sdd-spec-driven-development)》這篇文章），結論是：AI 寫完程式說「我做完了」，但常常不是我們要的。問題不在模型不夠強，而是從頭到尾沒有人定義過什麼叫「完成」。
 
 所以我們在程式碼端寫 spec：用 OpenSpec 在 `openspec/specs/` 寫行為規格，用 `DESIGN.md` 寫設計系統的規則。AI 開工前先讀這些，猜測的空間就小很多。spec 也把「為什麼這樣決定」留在 repo 裡，而不是某個人的腦袋裡。
 
 但設計端呢？
 
-現在 AI 已經可以透過 Figma MCP 直接讀設計稿，這很方便。但設計稿畫的是「長什麼樣子」，不會寫「為什麼這樣設計」，也不會寫「這個數字從哪裡來」。這些 context 散在 PRD、試算表、畫布上的註記，還有設計師和 PM 的腦袋裡。**AI 讀不到的地方，就只能猜。**
+現在 AI 已經可以透過 Figma MCP 直接讀設計稿，這很方便。但設計稿畫的是「長什麼樣子」，不會寫「為什麼這樣設計」，也不會寫「這個數字從哪裡來」。這些 context 散在 Figma 畫布上的註記、PRD、試算表，還有設計師和 PM 的腦袋裡。**AI 讀不到的地方，就只能猜。**
 
 Config India 這次的發表，有一半就是在處理這件事。
 
 ## Config India 2026 的 7 項發表
 
-官方一共發表 7 項。官方頁面沒有分組，下表的分組是我為了這篇的主軸整理的。狀態依官方〈What's new from Config India 2026〉，查閱日期 2026-11-30。
+官方一共發表 7 項。官方頁面沒有分組，下表的分組是我為了這篇的主軸整理的。狀態依官方《[What's new from Config India 2026](https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026)》，查閱日期 2026-11-30。
 
-| 分組（非官方）      | 功能                       | 狀態          | 一句話                                                   |
+| 分組      | 功能                       | 狀態          | 一句話                                                   |
 | ------------------- | -------------------------- | ------------- | -------------------------------------------------------- |
 | Build on the canvas | Code layers                | open beta     | 在畫布上放一個真的在跑的程式碼原型                       |
 |                     | Payload in Figma           | available now | 給 Make 與 Code layers 的開源後端（資料庫、登入、CMS）   |
 | Context for AI      | Figma Specs                | open beta     | 畫布上的文件編輯器，寫需求給人和 AI 讀                   |
 |                     | Guidelines                 | open beta     | 掛在 design library 上的規則檔，AI 用 library 時自動讀   |
 |                     | Code source                | closed beta   | 把 GitHub repo 或 npm 套件接到 design library            |
-|                     | Figma MCP server           | available now | 外部 agent 讀寫 Figma：Spec、Code layer、`html_to_figma` |
+|                     | Figma MCP server           | available now | 外部 agent 讀寫 Figma：Spec、Code layer |
 | Governance          | Centralized design systems | preview       | 把設計、程式碼 library 與 guidelines 整合成一個系統      |
 
-這篇的重點在「Context for AI」這一組。Centralized design systems 還在 preview，這篇不會再談。
+這篇的重點在「Context for AI」這一組。Centralized design systems 由於還在 preview 階段，所以這篇不會聊。
 
 ## 程式碼端 ↔ Figma 端
 
@@ -67,7 +67,7 @@ Config India 這次的發表，有一半就是在處理這件事。
     <div class="flex items-center self-stretch rounded-lg border-l-4 border-fuchsia-500 bg-fuchsia-500/10 px-3 py-2 font-bold sm:px-4">Code source</div>
   </div>
   <div class="mt-4 rounded-lg border-2 border-dashed border-violet-400 bg-gradient-to-r from-sky-500/15 to-fuchsia-500/15 px-4 py-2 text-center">
-    🌉 <b>MCP</b><br />兩端的橋：讓 Claude Code 這類的 agent 兩邊都讀得到、也寫得進去
+    <b>MCP</b><br />兩端的橋：讓 Claude Code 這類的 agent 兩邊都讀得到、也寫得進去
   </div>
 </div>
 
@@ -75,7 +75,7 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 ## 案例：Hahow for Campus 新版「價格方案」
 
-案例是 Hahow for Campus landing page 新版的「價格方案」區塊。舊版已經上線，新版還在設計中，還沒開始實作。
+案例是 Hahow for Campus landing page 新版的「價格方案」區塊。
 
 這個區塊看起來很單純：
 
@@ -89,7 +89,7 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 <div class="my-8">
   <div class="flex justify-center">
-    <div class="rounded-lg border-2 border-violet-400 bg-violet-500/10 px-5 py-2 font-bold">🤖 AI／工程師</div>
+    <div class="rounded-lg border-2 border-violet-400 bg-violet-500/10 px-5 py-2 font-bold">AI</div>
   </div>
   <div class="mx-auto h-6 w-0 border-l-2 border-violet-400"></div>
   <div class="grid gap-4 sm:grid-cols-5">
@@ -99,7 +99,7 @@ Config India 這次的發表，有一半就是在處理這件事。
         <div class="rounded-lg bg-emerald-500/10 p-3 ring-1 ring-emerald-500/40">
           <div class="text-base font-bold">Figma frames</div>
           <div class="mt-2">長相、預設 tab 的價格</div>
-          <div class="text-error mt-2">示意區的價格有錯</div>
+          <div class="text-error mt-2">價格有錯</div>
         </div>
         <div class="rounded-lg bg-emerald-500/10 p-3 ring-1 ring-emerald-500/40">
           <div class="text-base font-bold">畫布註記</div>
@@ -114,7 +114,7 @@ Config India 這次的發表，有一半就是在處理這件事。
         <div class="bg-base-content/5 text-base-content/70 ring-base-content/15 rounded-lg p-3 ring-1">
           <div class="text-base font-bold">Notion PRD</div>
           <div class="mt-2">完整價格表</div>
-          <div class="mt-2">CTA 要連到哪個表單</div>
+          <div class="mt-2">要連到哪個表單</div>
         </div>
         <div class="bg-base-content/5 text-base-content/70 ring-base-content/15 rounded-lg p-3 ring-1">
           <div class="text-base font-bold">Google Sheet</div>
@@ -129,13 +129,13 @@ Config India 這次的發表，有一半就是在處理這件事。
   </div>
 </div>
 
-注意畫布註記那一格：它寫了「連到表單」，但沒寫是哪一份表單。意圖寫了，資料沒寫，這種情況很常見。價格表和 CTA 連結都只在 PRD 裡。
+注意畫布註記那一格：它寫了「連到表單」，但沒寫是哪一份表單。意圖寫了，資料沒寫，這種情況很常見。價格表和連結都只在 PRD 裡。
 
 ### 設計稿和 PRD 不一致
 
 這個案例還有一個問題：設計稿和 PRD 的價格不一致。
 
-| 人數 | PRD（正確）                | 設計稿「價格方案 spec」示意區                                              |
+| 人數 | PRD                | 設計稿                                              |
 | ---- | -------------------------- | -------------------------------------------------------------------------- |
 | 30   | 36,000 / 68,400 / 97,200   | <span class="text-error font-bold">68,400 / 129,960 / 184,680（錯）</span> |
 | 60   | 68,400 / 129,960 / 184,680 | 68,400 / 129,960 / 184,680                                                 |
@@ -143,14 +143,7 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 三個數字依序是六選二／六選四／全領域的總價（NT$）。
 
-設計稿上有兩個地方畫了價格：
-
-- **整頁 mockup** 只畫了預設的 30 人 tab，價格是對的。
-- 旁邊一塊**「價格方案 spec」示意區**，是唯一畫出 60 和 90 人 tab 的地方，但三個 tab 都填了 60 人那一列。
-
-所以 90 人的正確價格，整份設計稿裡沒有任何一處，只存在 PRD。
-
-我想強調：這不是要檢討設計師。非預設的狀態只畫在示意區、示意區又剛好填錯，這是交接流程的缺口。設計稿本來就不是設計來當資料來源的，但 AI 和工程師都把它當資料來源在讀。
+我想強調：這不是要檢討設計師。這是交接流程的缺口。設計稿本來就不是設計來當資料來源的，但工程師和 AI 可能都把它當真實資料來源（SSOT）在讀。
 
 ## Figma Specs
 
