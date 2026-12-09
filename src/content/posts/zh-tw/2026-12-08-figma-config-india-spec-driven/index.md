@@ -21,7 +21,7 @@ draft: true
 
 ## AI 對設計還是用猜的
 
-先補一下脈絡。之前我在公司分享過 OpenSpec，結論是：AI 寫完程式說「我做完了」，但常常不是我們要的。問題不在模型不夠強，而是從頭到尾沒有人定義過什麼叫「完成」。
+先補一下脈絡。之前我在公司分享過 OpenSpec（主要參考〈[SDD 規格驅動開發](https://kaochenlong.com/sdd-spec-driven-development)〉這篇文章），結論是：AI 寫完程式說「我做完了」，但常常不是我們要的。問題不在模型不夠強，而是從頭到尾沒有人定義過什麼叫「完成」。
 
 所以我們在程式碼端寫 spec：用 OpenSpec 在 `openspec/specs/` 寫行為規格，用 `DESIGN.md` 寫設計系統的規則。AI 開工前先讀這些，猜測的空間就小很多。spec 也把「為什麼這樣決定」留在 repo 裡，而不是某個人的腦袋裡。
 
@@ -427,5 +427,6 @@ Payload 是開源、有型別的後端框架，現在可以直接用在 Figma Ma
 
 ## 參考資料
 
+- 〈[SDD 規格驅動開發](https://kaochenlong.com/sdd-spec-driven-development)〉：前一場 OpenSpec 分享的主要參考
 - Figma Help Center〈What's new from Config India 2026〉：本文所有狀態與計費說明以此為準，查閱日期 2026-11-30
 - Figma Help Center〈Add a backend to a functional prototype or web app〉
