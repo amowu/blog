@@ -3,7 +3,7 @@ title: 'Figma 也在做 spec-driven：設計端如何把 context 交給 AI'
 description: 'Figma 在 Config India 2026 發表的 Specs、Guidelines、Code source 與 MCP，剛好對應程式碼端的 spec-driven 開發。用一個真實的價格方案案例，實測有沒有 Spec 對 AI 實作結果的差別。'
 pubDate: 'Dec 08 2026'
 heroImage: './cover.png'
-heroImageAlt: 'Hahow for Campus landing page 新版價格方案的設計稿，預設顯示同時使用人數 30 人的三張方案卡'
+heroImageAlt: 'Config India 2026 封面圖：Figma 標誌、Config India 2026 字樣與印度門'
 categories: [Tech]
 tags: [Figma, AI, Spec-Driven Development, MCP]
 draft: true
@@ -75,13 +75,15 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 ## 案例：Hahow for Campus 新版「價格方案」
 
-案例是 Hahow for Campus landing page 新版的「價格方案」區塊。舊版已經上線，新版還在設計中，還沒開始實作（文章開頭的封面圖就是這個區塊的設計稿）。
+案例是 Hahow for Campus landing page 新版的「價格方案」區塊。舊版已經上線，新版還在設計中，還沒開始實作。
 
 這個區塊看起來很單純：
 
 - 上面三個 tab，依「同時使用人數」切換 30／60／90 人
 - 每個 tab 三張方案卡：六選二、六選四、全領域
 - 最下面一顆「立即諮詢」按鈕，連到外部表單
+
+![Hahow for Campus landing page 新版價格方案的設計稿，預設顯示同時使用人數 30 人的三張方案卡](./case-mockup-xl-tab30.png)
 
 ### 需求散在五個地方
 
