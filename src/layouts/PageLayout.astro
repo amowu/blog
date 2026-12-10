@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import MathStyles from '../components/MathStyles.astro';
 import MermaidRenderer from '../components/MermaidRenderer.astro';
+import ImageZoom from '../components/islands/ImageZoom.astro';
 import { SITE, type Locale } from '../config';
 
 interface Props {
@@ -31,5 +32,6 @@ const articleClass = SITE.boxedArticles
     <div class="prose-chirpy max-w-none">
       <slot />
     </div>
+    <ImageZoom />
   </article>
 </BaseLayout>

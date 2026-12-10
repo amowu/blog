@@ -1,0 +1,30 @@
+---
+/**
+ * Click-to-zoom for images inside post/page content (medium-zoom).
+ * Re-binds after every ClientRouter navigation.
+ */
+---
+
+<script>
+  import mediumZoom, { type Zoom } from 'medium-zoom';
+
+  let zoom: Zoom | undefined;
+
+  function setupImageZoom() {
+    zoom?.detach();
+    zoom = mediumZoom('.prose-chirpy img:not(a img)', {
+      margin: 24,
+      background: 'var(--color-base-100)',
+    });
+  }
+
+  setupImageZoom();
+  document.addEventListener('astro:page-load', setupImageZoom);
+</script>
+
+<style is:global>
+  .medium-zoom-overlay,
+  .medium-zoom-image--opened {
+    z-index: 999;
+  }
+</style>

@@ -6,6 +6,7 @@ import TableOfContents from '../components/islands/TableOfContents.astro';
 import Giscus from '../components/islands/Giscus.astro';
 import MathStyles from '../components/MathStyles.astro';
 import MermaidRenderer from '../components/MermaidRenderer.astro';
+import ImageZoom from '../components/islands/ImageZoom.astro';
 import { Icon } from 'astro-icon/components';
 import { GISCUS, SITE, type Locale } from '../config';
 import { useTranslations, stripLocale, formatDate, isoDate, localizedPath } from '../i18n/utils';
@@ -181,6 +182,7 @@ const crumbs = [
     <div class="prose-chirpy max-w-none">
       <slot />
     </div>
+    <ImageZoom />
 
     {
       post.data.tags.length > 0 && (
