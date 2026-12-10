@@ -155,9 +155,7 @@ Figma Specs 是畫布上的文件編輯器，可以寫標題、表格、清單�
 
 ### 我怎麼做的
 
-我讓 Claude Code 讀 Notion PRD，再透過 MCP 把跟價格方案有關的內容寫進一份 Spec：價格表、說明文字、CTA 文字和連結。全程沒有用 Figma 內建的 agent，這點跟成本有關，後面會講。
-
-PRD 沒寫的規則，例如平均價怎麼算、折扣徽章怎麼算，我在 Spec 裡標了「推算，待 PM 確認」，不假裝它是正式需求。PRD 裡的經銷商聯絡資訊則刻意不放。
+我讓 Claude Code 讀 Notion PRD，再透過 Figma MCP 把跟價格方案有關的內容寫進一份 Figma Spec：價格表、說明文字和連結。全程沒有用 Figma 內建的 agent，這跟成本有關，後面會講。
 
 ![Figma Specs 實際畫面：Campus landing page 價格方案區塊的 Spec，包含區塊說明文字與 30／60／90 人的價格表](./figma-spec-screenshot.png)
 
