@@ -1,7 +1,7 @@
 ---
 title: 'Figma 也在做 spec-driven：設計端如何把 context 交給 AI'
 description: 'Figma 在 Config India 2026 發表的 Specs、Guidelines、Code source 與 MCP，剛好對應程式碼端的 spec-driven 開發。用一個真實的價格方案案例，實測有沒有 Spec 對 AI 實作結果的差別。'
-pubDate: 'Dec 08 2026'
+pubDate: 'Dec 16 2026'
 heroImage: './cover.png'
 heroImageAlt: 'Config India 2026 封面圖：Figma 標誌、Config India 2026 字樣與印度門'
 categories: [Tech]
@@ -143,7 +143,14 @@ Config India 這次的發表，有一半就是在處理這件事。
 
 三個數字依序是六選二／六選四／全領域的總價（NT$）。
 
-我想強調：這不是要檢討設計師。這是交接流程的缺口。設計稿本來就不是設計來當資料來源的，但工程師和 AI 可能都把它當真實資料來源（SSOT）在讀。
+設計稿上有兩個地方畫了價格：
+
+- **整頁 mockup** 只畫了預設的 30 人 tab，價格是對的。
+- **「價格方案 spec」示意區**，是唯一畫出 60 和 90 人 tab 的地方，但三個 tab 都填了 60 人那一列。
+
+所以整份設計稿裡沒有任何一處是 90 人的正確價格，只存在 PRD。
+
+這不是要檢討設計師。非預設的狀態只畫在示意區、示意區又剛好填錯，這是交接流程的缺口。設計稿本來就不是設計來當資料來源的，但工程師和 AI 可能都把它當真實資料來源（SSOT）在讀。
 
 ## Figma Specs
 
@@ -165,16 +172,15 @@ Figma Specs 是畫布上的文件編輯器，可以寫標題、表格、清單�
 
 - 同一段提示詞、同一個模型（Claude Opus 5.5）、同一個起點 commit
 - 每次都開一個全新的 subagent，避免它知道我讀過 PRD
-- 唯一的差別：第二次多附了 Spec 的連結
+- 唯一的差別：第二次多附了 Figma Spec
 
 | 項目                   | Spike 1：只有設計稿                     | Spike 2：設計稿 + Spec       |
 | ---------------------- | --------------------------------------- | ---------------------------- |
-| 30 人價格              | ✓ 發現示意區矛盾，選了整頁 mockup       | ✓ 取自 Spec                  |
-| 60 人價格              | ✓ 但是猜的（「剛好是 30 人的 1.9 倍」） | ✓ 取自 Spec                  |
-| **90 人價格**          | ✗ 沿用 60 人，留下 TODO                 | ✓ 97,200 / 184,680 / 262,440 |
-| **CTA 連結**           | ✗ 站內「申請試用」頁（即將轉址）        | ✓ Google 表單，另開分頁      |
-| 預設 tab、徽章、平均價 | ✓                                       | ✓                            |
-| 導覽列的「售價資訊」   | 沒改                                    | 沒改                         |
+| 30 人價格              | ✅ 發現示意區矛盾，選了整頁 mockup       | ✅ 取自 Spec                  |
+| 60 人價格              | ✅ 但是猜的（「剛好是 30 人的 1.9 倍」） | ✅ 取自 Spec                  |
+| **90 人價格**          | ❌ 沿用 60 人，留下 TODO                 | ✅ 97,200 / 184,680 / 262,440 |
+| **CTA 連結**           | ❌ 站內「申請試用」頁（即將轉址）        | ✅ Google 表單，另開分頁      |
+| 預設 tab、徽章、平均價 | ✅                                       | ✅                            |
 
 結果和我原本預期的不太一樣。我以為只看設計稿的 AI 會照抄示意區的錯誤價格，但它沒有：它發現示意區和整頁 mockup 矛盾，選了比較可信的整頁 mockup，30 人是對的。60 人它用「剛好是 30 人的 1.9 倍」猜對了。
 
@@ -183,8 +189,6 @@ Figma Specs 是畫布上的文件編輯器，可以寫標題、表格、清單�
 加上 Spec 之後，這兩項都對了。
 
 所以重點不是 AI 不夠聰明，它其實很謹慎。問題是它需要的資料不在設計稿裡。
-
-最後一列也值得看：導覽列的「售價資訊」兩次都沒改，因為設計稿和 Spec 都沒提到。**Spec 只能補上有人寫進去的 context。**
 
 ### 差別在程式碼裡長這樣
 
@@ -220,15 +224,15 @@ export const CONSULTATION_FORM_URL =
 
 90 人的價格對了，也多了一個表單連結的常數。
 
-有一點要揭露：我寫的 Spec 裡有一句「設計稿示意區三個 tab 都填了 60 人那一列，以本表為準」。PM 發現不一致時很可能也會寫類似的話，但這句確實讓 AI 處理衝突時更有把握。不過 Spike 1 沒有這句也自己發現了矛盾，所以這句影響的主要是信心，不是 30、60 人的結果。
-
 ## Guidelines
 
 **證據等級：概念**
 
-Guidelines 是掛在**已發布的 design library** 上的規則檔，用 Markdown 或 JSON 寫。只要有人用這個 library 叫 AI 做東西，AI 就會自動讀這些規則。目前是 open beta，Professional 方案以上才能用。對我們來說，它就是 Figma 版的 `DESIGN.md`。
+Guidelines 是掛在**已發布的 design library** 上的規則檔，用 Markdown 或 JSON 寫。只要有人叫 AI 用這個 library 做東西，AI 就會自動讀這些規則。目前是 open beta，Professional 方案以上才能用。對我們來說，它就是 Figma 版的 `DESIGN.md`。
 
-我沒辦法實際套用：Guidelines 要加在已發布的 library 上，而我沒有那個 library 的編輯權限，所以標「概念」。
+https://github.com/google-labs-code/design.md
+
+由於 Guidelines 要加在已發布的 library 上，而我沒有公司 library 的編輯權限，所以標「概念」。
 
 但我讓 Claude 綜合 `DESIGN.md`、設計稿用到的 library 和 codebase，**起草**了一份價格方案的 guideline，每一條規則都標了來源。節錄如下：
 
@@ -240,7 +244,7 @@ Guidelines 是掛在**已發布的 design library** 上的規則檔，用 Markdo
   設計師補稿，不要自己發明版面〔推論〕
 ```
 
-起草的過程反而發現兩件事：
+起草的過程發現兩件事：
 
 1. 這份設計稿用到的 **4 個 library，元件和變數都沒有寫說明**。
 2. `DESIGN.md` 和設計稿有 **10 處互相矛盾**，例如 `DESIGN.md` 禁用 700 字重，設計稿卻用 Helvetica Bold。另外，依色碼推算，有三組顏色的對比度不到 WCAG 標準，例如品牌青綠色 `#00ccb4` 的文字放在白底上只有約 2.0:1。這是推算結果，還要請設計師確認。
@@ -259,24 +263,24 @@ Guidelines 是掛在**已發布的 design library** 上的規則檔，用 Markdo
 
 **證據等級：未開放**
 
-Code source 讓你把 GitHub repo 或 npm 套件接到 design library。之後有人用這個 library 叫 AI 做東西，AI 拿到的就是真正的程式碼元件，而不是從畫面猜出來的樣子。
+Code source 讓你把 GitHub repo 或 npm 套件接到 design library。之後有人叫 AI 用這個 library 做東西，AI 拿到的就是真正的程式碼元件，而不是從畫面猜出來的樣子。
 
 對前端工程師來說，這是最直接相關的一項：它的目標是讓 Figma 裡做出來的東西，用的就是我們 `src/components` 裡的 `Button`，而不是 AI 自己刻一個長得很像的。
 
-但它目前是 closed beta，我拿不到，只能照官方說明帶過。後面 Code layers 那一段會看到，沒有 Code source 時得自己處理哪些事。
+但它目前是 closed beta，我無法試用，只能照官方說明帶過。後面 Code layers 那一段還會看到，沒有 Code source 時得自己處理哪些事。
 
-## MCP：兩端的橋
+## MCP
 
 **證據等級：實測**
 
 透過 MCP，Claude Code 這類外部 agent 可以：
 
-- **讀**：設計稿的 frame、畫布註記、變數、用到的 library；Spec 的內容
-- **寫**：建立 Spec 並寫入內容；把本機程式碼上傳成 Code layer；把跑起來的頁面擷取回 Figma（`generate_figma_design`）
+- **讀**：設計稿的 frame、畫布註記、變數、用到的 library、Spec 的內容
+- **寫**：建立 Spec 並寫入內容；把本機程式碼上傳成 Code layer；把跑起來的頁面擷取回 Figma（`generate_figma_design` tool）
 
-官方這次也新增了 `html_to_figma`、`generate_image`，以及讀寫 Spec 的能力。
+官方這次也新增了 `html_to_figma`、`generate_image` tools。
 
-這篇所有標「實測」的證據，都是這樣產生的：Claude Code 讀 Notion PRD 寫進 Figma Spec；subagent 讀設計稿和 Spec 寫出程式碼；再把程式碼上傳回 Figma。我全程沒有打開 Figma 內建的 agent。
+我「實測」的方式：用 Claude Code 讀 Notion PRD 寫進 Figma Spec；subagent 讀設計稿和 Spec 寫出程式碼；再把程式碼上傳回 Figma。我全程沒有打開 Figma 內建的 agent。
 
 這點很重要，因為它決定了成本：用 Figma 的 agent 會扣 Figma 的 AI credits，用自己的 agent 透過 MCP 則是另一種計費方式。
 
@@ -284,24 +288,24 @@ Code source 讓你把 GitHub repo 或 npm 套件接到 design library。之後�
 
 ### Code layers
 
-**證據等級：實測**（「選取 frame 轉成 Code layer」那條路沒測，標**概念**）
+**證據等級：實測**
 
-Code layers 是畫布上一個**真的在跑的程式碼原型**，目前是 open beta。它可以從選取的 frame 生成、從 GitHub 匯入，或上傳本機的專案；做好之後可以在畫布上直接點、直接改，也可以拆回一般的設計圖層。
+Code layers 是畫布上一個**真的在跑的程式碼原型（PoC）**，目前是 open beta。它可以從選取的 frame 生成、從 GitHub 匯入，或上傳本機的專案；做好之後可以在畫布上直接互動、直接改，也可以拆回一般的設計圖層。
 
 我把 Spike 2 那份 AI 寫的價格方案元件，透過 MCP 上傳成 Code layer。過程不是一鍵完成：
 
 - 原專案（Next.js）的 `Button`、GA 追蹤、theme 都不能直接帶過去，要換成替代品。這就是 Code source 想解決的問題：如果 library 已經接上真正的程式碼，這些就不用自己處理。
 - Figma 要求在 `.figma/make/` 底下附上 install、dev、deploy-preview、deploy 四個 lifecycle 腳本和一個 `deploy.json`，它不會幫你產生。
 
-官方 demo 的流程是「選取 frame，叫 Figma agent 轉成 Code layer」；透過 MCP 只能上傳既有的程式碼，所以那條路我沒測。
-
-![Code layer 在 Figma 裡執行的畫面：左邊是 Code layer 的 AI 對話面板，右邊是正在執行的價格方案元件，預設選在 30 人 tab](./codelayer-figma-screenshot.png)
+![Code layer 在 Figma 裡執行的畫面：左邊是 Code layer 的 AI 對話面板，右邊是正在執行的價格方案元件，可以實際切換人數 tab 互動](./codelayer-figma-demo.gif)
 
 這對設計師的意義是：設計稿裡可以直接放一個會動的元件，tab 切換、hover 狀態都不用再畫三張圖。前面的案例裡，非預設狀態就是因為「要另外畫」才出錯的。
 
 ### 踩坑：本機正常，Figma 預覽跑版
 
 第一次上傳後，本機跑起來一切正常，但 Figma 的預覽跑版了：外層背景、置中、標題樣式都不見了，卡片和 tab 的樣式卻是正常的。
+
+![Figma 裡跑版的 Code layer 預覽：標題「價格方案」沒有樣式、沒有置中，外層背景消失，但 tab 與方案卡的樣式正常](./codelayer-broken-preview.png)
 
 查下來的原因：
 
@@ -332,14 +336,14 @@ MCP 還能反方向走：把跑起來的網頁擷取回 Figma，變成可以編�
 ```mermaid
 flowchart TB
   A["設計稿<br/>（Figma）"] -->|MCP 讀取| B["程式碼<br/>（AI 寫的元件）"]
-  B -->|上傳| C["Code layer<br/>（會動的原型）"]
+  B -->|MCP 上傳| C["Code layer<br/>（會動的原型）"]
   B -->|generate_figma_design| D["可編輯的<br/>設計圖層"]
   D -.->|設計師接著改| A
 ```
 
 我用 `generate_figma_design` 把同一個元件擷取回 Figma。擷取時的瀏覽器寬度是 882px，所以拿到的是窄版版面：
 
-![用 generate_figma_design 擷取回 Figma 的價格方案，寬度 882px 的窄版版面，三張方案卡直排](./mcp-capture-back-to-figma.png)
+![用 generate_figma_design 擷取回 Figma 的價格方案：窄版版面三張方案卡直排，左側圖層面板展開成 Section、Tab List、Container 等一般圖層，選取價格文字可以直接編輯字型與尺寸](./mcp-capture-back-to-figma.png)
 
 要注意擷取回來的是一般的圖層，不是設計系統的元件，所以它比較適合當參考，不適合直接取代設計稿。
 
@@ -347,13 +351,13 @@ flowchart TB
 
 **證據等級：概念**
 
-Payload 是開源、有型別的後端框架，現在可以直接用在 Figma Make 和 Code layers 裡，讓原型有資料庫、檔案儲存、登入和後台（CMS），後端由 Figma 代管。它是真的後端，不是 mock API。官方也寫了，加上 Payload 會比不加花更多 credits。我沒有實際試過。
+Payload 是開源、有型別的後端框架（像 Firebase 那樣的 BaaS），現在可以直接用在 Figma Make 和 Code layers 裡，讓 PoC 有資料庫、檔案儲存、登入和後台（CMS），後端由 Figma 代管。它是真的後端，不是 mock API。
 
-下面這張是 Figma 官方說明文件裡的截圖，不是我實測的畫面：左邊是用一段 prompt 請 AI 做一個眼鏡店的預約網站，後端用 Payload；右邊是 Payload 的 CMS 後台，已經有 Services、Appointment Requests 這些資料表。
+下面這張是 Figma 官方說明文件裡的截圖：左邊是用一段 prompt 請 AI 做一個眼鏡店的預約網站；右邊是 Payload 的 CMS 後台，已經有 Services、Appointment Requests 這些資料表。
 
 ![Figma 官方說明文件中的截圖：左邊是用 Payload 當後端的眼鏡店預約網站，右邊是 Payload 的 CMS 後台](./payload-figma-help-cms.png)
 
-圖片來源：Figma Help Center〈Add a backend to a functional prototype or web app〉
+圖片來源：Figma Help Center《Add a backend to a functional prototype or web app》
 
 ### 交接點在移動
 
@@ -371,10 +375,10 @@ Payload 是開源、有型別的後端框架，現在可以直接用在 Figma Ma
 | 功能        | 狀態          | 會不會扣 Figma AI credits（依官方文件）                       |
 | ----------- | ------------- | ------------------------------------------------------------- |
 | Specs       | open beta     | 手寫不扣；**用 Figma agent 會扣**                             |
-| Guidelines  | open beta     | 用到有 guidelines 的 library，prompt 可能扣比較多             |
+| Guidelines  | open beta     | prompt 用到有 guidelines 的 library，可能扣比較多             |
 | Code layers | open beta     | 會扣；付費方案的免費期**已於 2026-11-04 結束**                |
-| Payload     | available now | 會扣，而且比不用時多                                          |
-| MCP         | available now | `generate_image` 會扣；寫入畫布 beta 期間免費，之後改用量計費 |
+| Payload     | available now | 會扣                                          |
+| MCP         | available now | `generate_image` 會扣；其它寫入畫布的操作 beta 期間免費，之後改用量計費 |
 | Code source | closed beta   | 官方未說明                                                    |
 
 所以有兩條路：
@@ -393,7 +397,7 @@ Payload 是開源、有型別的後端框架，現在可以直接用在 Figma Ma
 | 上傳 Code layer（第 2 次，修正跑版後） | 0                |
 | 擷取頁面回 Figma                       | 0                |
 
-帳號是 Full seat，每月 3,000 credits。做完這些操作之後，餘額還是 3,000：
+我的帳號是 Full seat，每月 3,000 credits。做完這些操作之後，餘額還是 3,000：
 
 ![Figma 的 AI balance 畫面，顯示 3,000 credits left](./reality-ai-balance.png)
 
@@ -414,10 +418,10 @@ Payload 是開源、有型別的後端框架，現在可以直接用在 Figma Ma
 4. **把 `DESIGN.md` 整理成 Guidelines 草稿，交給 library 的擁有者。** 光是整理的過程，就會發現設計系統和設計稿的落差。
 5. **Code layer 用 production build 驗證，不要只看本機。**
 
-回到開頭的問題：AI 對設計還是用猜的嗎？這次實測的答案是：它其實很謹慎，猜的只是它拿不到的那一部分。我們要做的，是讓它少一點拿不到的東西。
+回到開頭的問題：AI 對設計還是用猜的嗎？這次實測的答案是：它其實很謹慎，猜的只是它拿不到的那一部分。我們要做的，是減少它拿不到的東西。
 
 ## 參考資料
 
-- 〈[SDD 規格驅動開發](https://kaochenlong.com/sdd-spec-driven-development)〉：前一場 OpenSpec 分享的主要參考
-- Figma Help Center〈What's new from Config India 2026〉：本文所有狀態與計費說明以此為準，查閱日期 2026-11-30
-- Figma Help Center〈Add a backend to a functional prototype or web app〉
+- 《[SDD 規格驅動開發](https://kaochenlong.com/sdd-spec-driven-development)》＆《[OpenSpec 讓 SDD 變簡單的三個指令](https://kaochenlong.com/openspec)》：前一場 OpenSpec 分享的主要參考
+- Figma Help Center《[What's new from Config India 2026](https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026)》：本文所有狀態與計費說明以此為準，查閱日期 2026-11-30
+- Figma Help Center《[Add a backend to a functional prototype or web app](https://help.figma.com/hc/en-us/articles/32640822050199-Add-a-backend-to-a-functional-prototype-or-web-app)》
