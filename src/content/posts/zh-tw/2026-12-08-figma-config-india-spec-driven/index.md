@@ -230,7 +230,7 @@ export const CONSULTATION_FORM_URL =
 
 Guidelines 是掛在**已發布的 design library** 上的規則檔，用 Markdown 或 JSON 寫。只要有人叫 AI 用這個 library 做東西，AI 就會自動讀這些規則。目前是 open beta，Professional 方案以上才能用。對我們來說，它就是 Figma 版的 `DESIGN.md`。
 
-https://github.com/google-labs-code/design.md
+> `DESIGN.md` 是把設計系統寫給 coding agent 讀的文件。Google Labs 發布了一套 [DESIGN.md 格式規格](https://github.com/google-labs-code/design.md)，用 YAML front matter 寫設計 token，再用 Markdown 寫設計理由。
 
 由於 Guidelines 要加在已發布的 library 上，而我沒有公司 library 的編輯權限，所以標「概念」。
 
