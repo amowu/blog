@@ -6,7 +6,6 @@ heroImage: './cover.png'
 heroImageAlt: 'Config India 2026 封面圖：Figma 標誌、Config India 2026 字樣與印度門'
 categories: [Tech]
 tags: [Figma, AI, Spec-Driven Development, MCP]
-draft: true
 ---
 
 這篇整理自我 2026-12-07 在公司內部的分享，主題是 Figma 在 Config India 2026 發表的新功能。
