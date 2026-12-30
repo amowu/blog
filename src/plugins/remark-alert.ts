@@ -10,6 +10,7 @@
  *   icon:        lucide:info  (any @iconify-json/* package name)  |  none
  *   title:       Short bold heading
  *   description: Body text (or remaining non-key lines)
+ *                (`inline code` is supported)
  *   class:       Extra Tailwind / daisyUI classes to append
  *
  * All fields are optional. Lines that are not recognised key: value pairs
@@ -87,6 +88,11 @@ function escapeHtml(str: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/** Escape HTML, then turn `backtick` spans into inline <code>. */
+function renderInline(str: string): string {
+  return escapeHtml(str).replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
 /**
@@ -201,11 +207,11 @@ function buildAlertHtml(opts: AlertOptions): string {
     // spacing from the theme does not bleed into the alert box.
     const titleHtml = `<h3 class="font-bold" style="margin:0;font-size:1rem;font-weight:700;">${escapeHtml(opts.title!)}</h3>`;
     const descHtml = opts.description
-      ? `<div class="text-xs">${escapeHtml(opts.description)}</div>`
+      ? `<div class="text-xs">${renderInline(opts.description)}</div>`
       : '';
     content = `<div>${titleHtml}${descHtml}</div>`;
   } else if (opts.description) {
-    content = `<span>${escapeHtml(opts.description)}</span>`;
+    content = `<span>${renderInline(opts.description)}</span>`;
   }
 
   return `<div role="alert" class="${classes.join(' ')}">${iconSvg}${content}</div>`;
