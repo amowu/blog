@@ -3,7 +3,7 @@ title: 'Jev：一個不會聊天、只做判斷的模型'
 description: '自動化流程裡有很多步驟其實只是在做判斷，卻交給會寫文章的大模型來跑。這篇整理 TypeSafe 的決策模型 Jev：三種題型、怎麼拆流程、「校準」是什麼意思，以及獨立評測對它的質疑。'
 pubDate: 'Dec 30 2026'
 heroImage: './cover.png'
-heroImageAlt: '手繪風格封面圖：一份文件經過標示 Jev 的方塊，輸出 A 12%、B 83%、C 5% 三個選項的機率，並選中 B'
+heroImageAlt: '封面圖：一份文件經過標示 Jev 的方塊，輸出 A 12%、B 83%、C 5% 三個選項的機率，並選中 B'
 categories: [Tech]
 tags: [AI, Jev, LLM, Automation]
 ---
