@@ -6,9 +6,15 @@ categories: [Tech]
 tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
 ---
 
-這篇整理自我在公司內部的一場短分享，主題是 Lauren Tan（[@poteto](https://x.com/poteto)）在 AI Engineer Code Summit 的演講《[All Code Is Slop (Except Mine)](https://youtu.be/O_zcc6Xl12g)》。Lauren 在 SpaceXSI 開發 Grok Bot，演講談的是團隊怎麼大量使用 coding agent，又不讓程式碼變成一團垃圾（slop）。
+這篇整理自我在公司內部的一場短分享，主題是 Lauren Tan（[@poteto](https://x.com/poteto)，俗稱土豆姐）在 AI Engineer Code Summit 的演講《[All Code Is Slop (Except Mine)](https://youtu.be/O_zcc6Xl12g)》。Lauren 在 SpaceXSI（原 xAI）擔任首席工程師，主要負責 Grok Bot 團隊的工程，演講談的是團隊怎麼大量使用 coding agent，又不讓程式碼變成一團垃圾（slop）。
 
-先說明：這篇是演講整理，不是實測心得。數字都來自演講和投影片，沒有第三方驗證。
+
+```alert
+type: info
+style: soft
+class: text-base text-base-content
+description: 這篇是演講整理，不是實測心得。數字都來自演講和投影片，沒有第三方驗證。
+```
 
 <figure class="video-embed my-6">
   <div class="video-embed__frame">
@@ -25,7 +31,7 @@ tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
 - 被 revert 的比例穩定在 0.5% 左右
 - 大約每天發布一個穩定版
 
-看到這種數字，第一個反應通常是：這不就是大量製造垃圾嗎？
+看到這種數字，第一個反應通常是：產量這麼高，品質不會失控嗎？
 
 Lauren 的回答是，關鍵在於**信任**。不是盲目相信 agent，而是投資 agent 的工作環境，讓你有理由相信它會做對。這件事花了 Lauren 六個月。
 
