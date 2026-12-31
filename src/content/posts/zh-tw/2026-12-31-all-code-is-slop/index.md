@@ -78,9 +78,11 @@ Grok Bot 團隊做了一個叫 Dune 的 client 框架，可以想成 Electron �
 
 ### 需要拿捏的東西，直接禁用
 
-`useEffect` 有它的用途，但很容易誤用。Lauren 的觀察是：凡是需要細膩拿捏才用得好的東西，交給 agent 往往就會變成 slop。
+以 React 的 `useEffect` 為例，它有它的用途，但很容易誤用，例如拿來同步其實 render 時就能算出來的 state，或是處理該放在 event handler 的邏輯。Lauren 的觀察是：凡是需要細膩拿捏才用得好的東西，交給 agent 往往就會變成 slop。
 
-所以產品程式碼裡直接禁用 `useEffect`，只有 Dune 內部的部分 API 可以用。這一整類問題就此消失，code review 也不必再看。
+所以團隊直接在產品程式碼裡禁用 `useEffect`，真的需要時，只能在 Dune 內部的部分 API 裡使用。這一整類問題就此消失，code review 也不必再看。
+
+禁用 React 的核心 API 聽起來很極端，但 React 官方文件本來就把 effect 稱為「[逃生口](https://react.dev/learn/escape-hatches)」。重點不是 `useEffect` 不能用，而是把它收進少數人維護的 API 裡，不讓產品程式碼直接碰。如果你的專案沒有這樣的框架，不必照抄，可以先用 lint 規則擋掉最常見的誤用即可。
 
 ### 用目錄結構表達邊界
 
