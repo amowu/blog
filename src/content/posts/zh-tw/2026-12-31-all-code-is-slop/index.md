@@ -86,11 +86,13 @@ Grok Bot 團隊做了一個叫 Dune 的 client 框架，可以想成 Electron �
 
 ### 用目錄結構表達邊界
 
-另一個常見問題是 agent 會把 main process 的程式碼 import 到 renderer，造成卡頓。Dune 的做法是分成 `electron-renderer/` 和 `electron-main/` 兩個頂層目錄，互相 import 會被相依圖分析和 lint 規則擋下，連型別都不行，共用的型別要放在 `shared/`。
+另一個常見問題和 Electron 的架構有關。Electron 應用分成 main process（負責視窗、系統功能）和 renderer（負責畫面），agent 常把 main process 的程式碼 import 到 renderer，造成畫面卡頓。Dune 的做法是分成 `electron-renderer/` 和 `electron-main/` 兩個頂層目錄，互相 import 會被相依圖分析和 lint 規則擋下，連型別都不行，共用的型別要放在 `shared/`。
 
 ![投影片「directory structure is a form of context」：electron-renderer 與 electron-main 之間禁止互相 import，連型別都不行，只能透過 shared 共用](./directory-structure.png)
 
-這兩個例子都不難做，但每多一條規則，review 時就少一件要注意的事。
+Web 專案也有類似的邊界，例如 Next.js 的 server 和 client：agent 可能把只該在 server 執行的程式碼 import 到 client component。Next.js 的 [`server-only`](https://nextjs.org/docs/app/getting-started/server-and-client-components#preventing-environment-poisoning) 就是同樣的思路，一越界，build 就直接失敗。
+
+這些限制都不難做，但每多一條硬規則，review 時就少一件要注意的事。
 
 ### 禁止 99% 的註解
 
