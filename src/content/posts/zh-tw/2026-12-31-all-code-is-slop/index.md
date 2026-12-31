@@ -102,28 +102,25 @@ Web 專案也有類似的邊界，例如 Next.js 的 server 和 client：agent �
 
 1. 註解很容易過時。
 2. 註解給了 agent 一個**逃生口**：正確的做法太難，就寫一段話解釋為什麼不做。前面的 `setTimeout` 就是這樣來的。
-3. 註解沒有強制力。「提醒下一個 agent 不要這樣做」立意良好，但無法信任。
+3. 註解沒有強制力：雖然「提醒下一個 agent 不要這樣做」立意良好，但無法保證。
 
-取而代之的是 lint 規則，並附上清楚的錯誤訊息，引導 agent 去修根本原因。概念大概像這樣（這是我寫的示意，不是演講中的程式碼）：
+取而代之的是 lint 規則，並附上清楚的錯誤訊息，引導 agent 去修根本原因。概念大概像這樣：
 
 ```js
 // eslint.config.js
+const timers = ['setTimeout', 'requestAnimationFrame', 'requestIdleCallback'];
+
 export default [
   {
     files: ['src/features/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
+      'no-restricted-globals': [
         'error',
-        {
-          paths: [
-            {
-              name: 'react',
-              importNames: ['useEffect'],
-              message:
-                '產品程式碼不能用 useEffect。能從 props 或 state 算出來的值，請在 render 時計算；使用者操作引發的邏輯，請放進 event handler。',
-            },
-          ],
-        },
+        ...timers.map((name) => ({
+          name,
+          message:
+            '不要用計時器掩蓋畫面閃爍或時序問題，請找出 state 為什麼在錯的時間更新，從源頭修正。真的需要計時（例如 debounce），請用 shared/timers 提供的函式。',
+        })),
       ],
     },
   },
