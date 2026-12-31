@@ -33,13 +33,13 @@ Lauren 畫了一個倒金字塔，越寬的地方越值得投資，越往下成�
 
 ![投影片「how do i trust my agents more?」：倒金字塔由上而下是 codebase、static analysis、verification、prose、human review，左側箭頭標示越往下成本越高](./poteto-pyramid.png)
 
-| 層級            | 內容                         | 角色                             |
-| --------------- | ---------------------------- | -------------------------------- |
-| Codebase        | API 設計、架構、重構         | 讓正確的做法成為預設             |
-| Static analysis | Lint、型別、編譯器、測試、CI | 擋下錯誤的做法                   |
-| Verification    | 執行期驗證、形式化驗證       | 找 bug，確認 agent 有理解意圖    |
-| Prose           | 規則檔、skills、`AGENTS.md`  | 處理需要判斷力、寫不成檢查的部分 |
-| Human review    | 人工審查                     | 最後一層，也最貴                 |
+| 層級            | 內容                                                                  | 角色                             |
+| --------------- | --------------------------------------------------------------------- | -------------------------------- |
+| Codebase        | API 設計、架構、重構                                                  | 讓正確的做法成為預設             |
+| Static analysis | Lint、型別、編譯器、測試、CI                                          | 擋下錯誤的做法                   |
+| Verification    | 執行期驗證（runtime verification）、形式化驗證（formal verification） | 找 bug，確認 agent 有理解意圖    |
+| Prose           | 規則檔、skills、`AGENTS.md`                                           | 處理需要判斷力、寫不成檢查的部分 |
+| Human review    | 人工審查                                                              | 最後一層，也最貴                 |
 
 這和很多人的直覺相反。agent 做錯事的時候，最順手的反應是在 `AGENTS.md` 多加一行「不要這樣做」。但大家都有經驗，agent 可能遵守，也可能不遵守；寫成程式碼的檢查，才能讓每次的結果都一樣。
 
@@ -126,17 +126,17 @@ export default [
 
 Grok Bot 團隊的 code review 重心，已經從讀 diff 轉向看**驗證產物**：影片、截圖、圖表、狀態機圖，以及後面會介紹到的形式化驗證。
 
-| 做法       | 工具                                                 | 用途                                               |
-| ---------- | ---------------------------------------------------- | -------------------------------------------------- |
-| 執行期驗證 | Chrome DevTools Protocol、自訂 CLI                   | 讓 agent 自己把程式跑起來、自己除錯                |
-| 形式化驗證 | TLA+、Lean                                           | 檢查跨裝置通知等流程；證明虛擬化列表不會閃爍或抖動 |
-| 屬性測試   | [Bombadil](https://github.com/antithesishq/bombadil) | 自動探索 UI，抓出人沒想到的邊界情況                |
+| 做法                               | 工具                                                 | 用途                                               |
+| ---------------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| 執行期驗證                         | Chrome DevTools Protocol、自訂 CLI                   | 讓 agent 自己把程式跑起來、自己除錯                |
+| 形式化驗證                         | TLA+、Lean                                           | 檢查跨裝置通知等流程；證明虛擬化列表不會閃爍或抖動 |
+| 屬性測試（property-based testing） | [Bombadil](https://github.com/antithesishq/bombadil) | 自動探索 UI，抓出人沒想到的邊界情況                |
 
 ### 執行期驗證：讓 agent 自己打開瀏覽器
 
 前端工程師應該都遇過：型別過了、單元測試全綠，打開瀏覽器才發現按鈕被另一層元素蓋住，根本點不到。常用的 jsdom 測試環境不會計算版面，這種問題測不出來。
 
-執行期驗證就是把我們平常做的事交給 agent：打開頁面、點一點、看 console 和 network，再截圖確認。用 Chrome DevTools 或 Playwright MCP 就能開始。
+執行期驗證聽起來很學術，但 Lauren 說這只是花俏的講法，意思就是把我們平常做的事交給 agent：打開頁面、點一點、看 console 和 network，再截圖確認。用 Chrome DevTools 或 Playwright MCP 就能開始。
 
 不過「打開了，有畫面」不算證據。Lauren 公開的[虛構範例](https://github.com/poteto/verification-skill-example)要求得很具體：
 
