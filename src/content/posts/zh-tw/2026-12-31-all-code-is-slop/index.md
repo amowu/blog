@@ -192,7 +192,7 @@ Grok Bot 用 TLA+ 檢查跨裝置的通知流程，正是這類順序問題。
 
 ### 驗證要花多少 token
 
-Lauren 引用 Cindy Sridharan 的貼文：每天有 70% 的 token 花在驗證 patch，只有 20–30% 用來產生 patch。Lauren 自己的用量也是大部分在驗證。
+Lauren 引用 Cindy Sridharan 的[貼文](https://x.com/poteto/status/2118533678167126314)：每天有 70% 的 token 花在驗證程式碼改動，只有 20–30% 用來寫出這些改動。Lauren 自己的用量也是大部分在驗證。
 
 這些都不是新技術，而是一直都存在、只是以前太貴的好工程實踐。agent 把成本降下來之後，就變得划算了。
 
