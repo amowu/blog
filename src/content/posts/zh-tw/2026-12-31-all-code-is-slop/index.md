@@ -126,11 +126,11 @@ export default [
 
 Grok Bot 團隊的 code review 重心，已經從讀 diff 轉向看**驗證產物**：影片、截圖、圖表、狀態機圖，以及後面會介紹到的形式化驗證。
 
-| 做法                                     | 工具                                                 | 用途                                                 |
-| ---------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| 執行期驗證                               | Chrome DevTools Protocol、自訂 CLI                   | 讓 agent 自己把程式跑起來、自己除錯                  |
-| 形式化驗證                               | TLA+、Lean                                           | 檢查跨裝置通知等流程；證明虛擬化函式庫不會閃爍或抖動 |
-| UI 屬性測試（UI property-based testing） | [Bombadil](https://github.com/antithesishq/bombadil) | 自動探索 UI，抓出人沒想到的邊界情況                  |
+| 做法                                     | 工具                                                 | 用途                                               |
+| ---------------------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| 執行期驗證                               | Chrome DevTools Protocol、自訂 CLI                   | 讓 agent 自己把程式跑起來、自己除錯                |
+| 形式化驗證                               | TLA+、Lean                                           | 檢查跨裝置通知等流程；證明虛擬化列表不會閃爍或抖動 |
+| UI 屬性測試（UI property-based testing） | [Bombadil](https://github.com/antithesishq/bombadil) | 自動探索 UI，抓出人沒想到的邊界情況                |
 
 ### 執行期驗證：讓 agent 自己打開瀏覽器
 
@@ -186,7 +186,7 @@ Grok Bot 團隊的 code review 重心，已經從讀 diff 轉向看**驗證產�
 
 Grok Bot 用 TLA+ 檢查跨裝置的通知流程，正是這類順序問題。
 
-[Lean](https://lean-lang.org/) 則是可以寫數學證明的程式語言，由電腦檢查證明是否成立，他們自己寫了一套虛擬化（virtualization）函式庫，也就是像 virtualized list 那樣，只渲染畫面上看得到的內容，並用 Lean 證明它不會閃爍或抖動。
+[Lean](https://lean-lang.org/) 則是可以寫數學證明的程式語言，由電腦檢查證明是否成立。Grok Bot 團隊自己寫了一套虛擬化（virtualization）函式庫，也就是像 virtualized list 那樣，只渲染畫面上看得到的內容，並用 Lean 證明它不會閃爍或抖動。
 
 搜尋框這種小問題，用 `AbortController` 或 TanStack Query 處理就好，不需要動用 TLA+。它適合狀態多、又錯不起的流程，例如多裝置同步、離線編輯、付款。而且它驗證的是模型，不是程式碼本身，模型寫錯了一樣會漏。Lauren 也說團隊還在實驗，雖然已經找到不少 bug，但它不是萬靈丹。
 
