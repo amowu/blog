@@ -153,25 +153,28 @@ Grok Bot 團隊的 code review 重心，已經從讀 diff 轉向看**驗證產�
 
 那 agent 怎麼知道有哪些功能要測？靠的是 **feature map**：一份從使用者角度寫的功能地圖，類似網站的 sitemap。每個功能檔案回答四個問題：有什麼功能（例如登入、左側欄、檔案瀏覽器各一份）、使用者怎麼走到那裡、怎麼用工具操作它，以及哪些地方容易踩雷。
 
-以左側欄為例，[範例](https://github.com/poteto/verification-skill-example/blob/main/.cursor/skills/verify-atlas/references/features/left-rail.md)大概長這樣：
+以左側欄為例，[範例](https://github.com/poteto/verification-skill-example/blob/main/.cursor/skills/verify-atlas/references/features/left-rail.md)大概長這樣（節錄翻譯）：
 
-```
-// left-rail.md
+```md title="left-rail.md"
 # 左側欄
 
 ## 有哪些功能
+
 - sidebar-toggle：顯示或隱藏左側欄
 - sidebar-resize：拖曳邊緣調整寬度，寬度會記住
 - filter-and-search：用文字和狀態篩選對話列表
 
 ## 使用者怎麼走到這裡
+
 登入後就會看到，按 Cmd/Ctrl+B 切換顯示。
 
 ## 怎麼操作它
+
 - 根元素：`[data-component="left-rail"]`
 - 篩選：在搜尋框輸入文字，再檢查列表剩下哪些
 
 ## 容易踩雷的地方
+
 - 視窗太窄時會縮成只有圖示，檢查文字前要先看目前的狀態。
 - 新手檢查清單不一定會出現，沒看到不代表是 bug。
 ```
