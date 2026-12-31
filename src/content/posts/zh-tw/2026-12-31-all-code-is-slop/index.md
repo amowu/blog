@@ -8,7 +8,6 @@ tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
 
 這篇整理自我在公司內部的一場短分享，主題是 Lauren Tan（[@poteto](https://x.com/poteto)，俗稱土豆姐）在 AI Engineer Code Summit 的演講《[All Code Is Slop (Except Mine)](https://youtu.be/O_zcc6Xl12g)》。Lauren 在 SpaceXSI（原 xAI）擔任首席工程師，主要負責 Grok Bot 團隊的工程，演講談的是團隊怎麼大量使用 coding agent，又不讓程式碼變成一團垃圾（slop）。
 
-
 ```alert
 type: info
 style: soft
@@ -35,9 +34,9 @@ description: 這篇是演講整理，不是實測心得。數字都來自演講�
 
 Lauren 的回答是，關鍵在於**信任**。不是盲目相信 agent，而是投資 agent 的工作環境，讓你有理由相信它會做對。這件事花了 Lauren 六個月。
 
-## 倒過來的金字塔
+## 時間該花在哪裡：poteto 金字塔
 
-該把時間投資在哪裡？Lauren 畫了一個倒金字塔：
+Lauren 畫了一個倒金字塔，越寬的地方越值得投資，越往下成本越高：
 
 ![投影片「how do i trust my agents more?」：倒金字塔由上而下是 codebase、static analysis、verification、prose、human review，左側箭頭標示越往下成本越高](./poteto-pyramid.png)
 
@@ -49,17 +48,15 @@ Lauren 的回答是，關鍵在於**信任**。不是盲目相信 agent，而是
 | Prose           | 規則檔、skills、`AGENTS.md`  | 處理需要判斷力、寫不成檢查的部分 |
 | Human review    | 人工審查                     | 最後一層，也最貴                 |
 
-越上層越該優先投資，越往下成本越高。
+這和很多人的直覺相反。agent 做錯事的時候，最順手的反應是在 `AGENTS.md` 多加一行「不要這樣做」。但大家都有經驗，agent 可能遵守，也可能不遵守；寫成程式碼的檢查，才能讓每次的結果都一樣。
 
-這和很多人的直覺相反。agent 做錯事的時候，最順手的反應是在 `AGENTS.md` 多加一行「不要這樣做」。但文字只是建議，agent 可能遵守，也可能不遵守；寫成程式碼的檢查，每次的結果都一樣。
-
-所以整場演講可以濃縮成一條原則：**每次糾正 agent，都先想想能不能把這次糾正變成一個確定性的檢查，或者用更好的 API 設計讓這個錯誤根本不會發生。**
+所以整場演講可以濃縮成一條原則：**每次糾正 agent，都先想想能不能把這次糾正變成一個確定性的檢查，或者用更好的設計讓這個錯誤根本不會發生。**
 
 ## Codebase 是最大的 prompt
 
 為什麼 codebase 排在最上面？因為 agent 的產出取決於輸入，而 codebase 正是最大的輸入之一。
 
-Lauren 把 codebase 比喻成花園。裡面如果有權宜之計、反模式、廢棄的程式碼，下一個 agent 看到了，會以為那就是這裡的慣例，然後照抄。每抄一次，下一次被抄的機率就更高，像雜草一樣蔓延。
+Lauren 把 codebase 比喻成花園。裡面如果有權宜之計（workarounds）、反模式（anti-patterns）、deprecated code，下一個 agent 看到了，會以為那就是這裡的慣例，然後照抄。每抄一次，下一次被抄的機率就更高，像雜草一樣蔓延。
 
 ![投影片「each copy makes the next copy more likely」：一株雜草從 one workaround 一路複製，最後長成 the pattern](./copy-spreads.png)
 
@@ -67,13 +64,13 @@ Lauren 把 codebase 比喻成花園。裡面如果有權宜之計、反模式、
 
 ### 實例：一個 setTimeout 變成 183 個計時器
 
-演講裡有個來自 Cursor 的例子。agent 為了修一個畫面閃爍，加了一行 `setTimeout(..., 0)`，還附上註解說明為什麼這樣做沒問題。
+演講裡有個來自 Cursor 的例子。agent 為了修一個畫面閃爍，加了一行 `setTimeout()`，還附上註解說明為什麼這樣做沒問題。
 
 ![投影片「quick fixes considered harmful」：9 月 9 日一個修閃爍的 setTimeout，10 月 3 日被複製進共用模組，10 月 17 日已有 183 個計時器](./quick-fixes-timers.png)
 
-不到六週，計時器變成 183 個。大量計時器不斷建立又銷毀，會觸發頻繁的垃圾回收，畫面就開始卡頓。
+不到六週，計時器變成 183 個。大量計時器不斷建立又銷毀，會觸發頻繁的垃圾回收（GC），畫面就開始卡頓。
 
-真正的病因是架構衝突：VS Code 的命令式風格和 React 的宣告式風格合不來。agent 知道有更根本的解法，但它的理由是「那會是比較大的改動」。
+Agent 知道有更根本的解法，但它的理由是「那會是比較大的改動」。
 
 ## 把護欄寫進程式碼
 
