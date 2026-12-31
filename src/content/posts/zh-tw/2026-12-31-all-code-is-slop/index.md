@@ -8,13 +8,6 @@ tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
 
 這篇整理自我在公司內部的一場短分享，主題是 Lauren Tan（[@poteto](https://x.com/poteto)，俗稱土豆姐）在 AI Engineer Code Summit 的演講《[All Code Is Slop (Except Mine)](https://youtu.be/O_zcc6Xl12g)》。Lauren 在 SpaceXSI（原 xAI）擔任首席工程師，主要負責 Grok Bot 團隊的工程，演講談的是團隊怎麼大量使用 coding agent，又不讓程式碼變成一團垃圾（slop）。
 
-```alert
-type: info
-style: soft
-class: text-base text-base-content
-description: 這篇是演講整理，不是實測心得。數字都來自演講和投影片，沒有第三方驗證。
-```
-
 <figure class="video-embed my-6">
   <div class="video-embed__frame">
     <iframe src="https://www.youtube-nocookie.com/embed/O_zcc6Xl12g" title="All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI" style="border: 0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
