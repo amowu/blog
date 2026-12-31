@@ -238,7 +238,7 @@ Grok Bot 每次發布新版本，都會自動開一批 agent，像真實使用�
 4. **讓 agent 能自己跑起來看**，並要求附上截圖或影片當證據。
 5. **以上都穩了，再談自動化。**
 
-演講的標題是「所有程式碼都是垃圾，除了我的」，但到了最後一張投影片，Lauren 悄悄把 mine 改成了 yours：
+演講一開始的標題是「所有程式碼都是垃圾，除了我的」，但到了最後一張投影片，Lauren 悄悄把 mine 改成了 yours：
 
 ![演講最後一張投影片：all code is slop (except yours)](./except-yours.png)
 
