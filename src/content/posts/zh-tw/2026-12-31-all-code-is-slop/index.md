@@ -1,6 +1,6 @@
 ---
-title: 'All Code Is Slop (Except Mine)：一個月 11,000 個 PR，靠的不是提示詞'
-description: 'Grok Bot 團隊一個月合併約 11,000 個 PR，回滾率約 0.5%。這篇整理 Lauren Tan 的演講：為什麼糾正 agent 時該改的是 codebase 而不是 AGENTS.md，以及那些漂亮數字該怎麼看。'
+title: '蓋軟體工廠之前，先整理好花園'
+description: '軟體工廠很紅，但內層迴圈只會產出 slop 的話，自動化只會更快產出更多 slop。這篇整理 Grok Bot 團隊 Lauren Tan 的演講：為什麼糾正 agent 時該改的是 codebase 而不是 AGENTS.md，以及怎麼一步步走到自動合併。'
 pubDate: 'Dec 31 2026'
 categories: [Tech]
 tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
@@ -183,7 +183,7 @@ Grok Bot 每次發布新版本，都會自動開一批 agent，像真實使用�
 4. **讓 agent 能自己跑起來看**，並要求附上截圖或影片當證據。
 5. **以上都穩了，再談自動化。**
 
-回到標題。「所有程式碼都是垃圾，除了我的」是個玩笑，但答案其實很認真：差別不在誰寫的，而在寫的時候，環境允不允許它變成垃圾。
+回到演講的標題。「所有程式碼都是垃圾，除了我的」是個玩笑，但答案其實很認真：差別不在誰寫的，而在寫的時候，環境允不允許它變成垃圾。
 
 ## 參考資料
 
