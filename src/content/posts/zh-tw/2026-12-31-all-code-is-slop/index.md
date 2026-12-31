@@ -108,32 +108,30 @@ Web 專案也有類似的邊界，例如 Next.js 的 server 和 client：agent �
 
 ```js
 // eslint.config.js
-const timers = ['setTimeout', 'requestAnimationFrame', 'requestIdleCallback'];
-
 export default [
   {
     files: ['src/features/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-globals': [
         'error',
-        ...timers.map((name) => ({
-          name,
+        {
+          name: 'setTimeout',
           message:
-            '不要用計時器掩蓋畫面閃爍或時序問題，請找出 state 為什麼在錯的時間更新，從源頭修正。真的需要計時（例如 debounce），請用 shared/timers 提供的函式。',
-        })),
+            '不要用 setTimeout 掩蓋畫面閃爍或時序問題，請找出 state 為什麼在錯的時間更新，從源頭修正。真的需要計時（例如 debounce），請用 shared/timers 提供的函式。',
+        },
       ],
     },
   },
 ];
 ```
 
-重點在 `message`：它不只說「不行」，還說「該怎麼做」。同一句話寫在 `AGENTS.md` 是建議，寫在這裡，沒改好就過不了 CI。
+重點在 `message`：它不只說「不行」，還要說「該怎麼做」。同一句話寫在 `AGENTS.md` 是建議，寫在這裡，沒改好就過不了 CI。
 
 ## 把 token 花在驗證上
 
 護欄擋得住已知的錯誤，擋不住「程式碼合規，但功能是壞的」。這就是驗證層的工作。
 
-Grok Bot 團隊的 code review 重心，已經從讀 diff 轉向看**驗證產物**：影片、截圖、圖表、形式化驗證的結果。
+Grok Bot 團隊的 code review 重心，已經從讀 diff 轉向看**驗證產物**：影片、截圖、圖表、狀態機圖，以及後面會介紹到的形式化驗證。
 
 | 做法       | 工具                                                 | 用途                                               |
 | ---------- | ---------------------------------------------------- | -------------------------------------------------- |
