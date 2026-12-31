@@ -1,6 +1,6 @@
 ---
 title: '蓋軟體工廠之前，先整理好花園'
-description: '軟體工廠很紅，但內層迴圈只會產出 slop 的話，自動化只會更快產出更多 slop。這篇整理 Grok Bot 團隊 Lauren Tan 的演講：為什麼糾正 agent 時該改的是 codebase 而不是 AGENTS.md，以及怎麼一步步走到自動合併。'
+description: '大家都想蓋軟體工廠，讓 AI 自動寫程式、自動合併。但 AI 會照抄 codebase 裡的壞習慣，花園裡有雜草，工廠只會讓它長得更快。這篇整理 Grok Bot 團隊 Lauren Tan 的演講：怎麼先把 codebase 整理好，再放心交給 AI。'
 pubDate: 'Dec 31 2026'
 categories: [Tech]
 tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
