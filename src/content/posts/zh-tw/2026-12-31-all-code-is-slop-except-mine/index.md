@@ -2,6 +2,8 @@
 title: '蓋軟體工廠之前，先整理好花園'
 description: '大家都想蓋軟體工廠，讓 AI 自動寫程式、自動合併。但 AI 會照抄 codebase 裡的壞習慣，花園裡有雜草，工廠只會讓它長得更快。這篇整理 Grok Bot 團隊 Lauren Tan 的演講：怎麼先把 codebase 整理好，再放心交給 AI。'
 pubDate: 'Dec 31 2026'
+heroImage: './cover.png'
+heroImageAlt: '封面圖：幾個機器人站在標示 Software Factory 的看板前，把一張任務卡從 Building 移到 Proving，看板另有 Planned、Needs You、Merged 欄位'
 categories: [Tech]
 tags: [AI, Coding Agent, Software Engineering, Lint, Testing]
 ---
