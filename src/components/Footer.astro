@@ -29,11 +29,11 @@ const resolvedLeftText = footerLeftText
         resolvedLeftText
       ) : (
         <>
-          © <time>{year}</time>{' '}
-          <a href={SITE.author.url ?? '#'} rel="noopener" class="hover:text-primary">
-            {SITE.author.name}
-          </a>
-          . {t('footer.copyright')}
+          © <time data-current-year>{year}</time>{' '}
+          {/* Line breaks around the closing link tag would render as a space before the period. */}
+          {/* prettier-ignore */}
+          <span><a href={SITE.author.url ?? '#'} rel="noopener" class="hover:text-primary">{SITE.author.name}</a>.</span>{' '}
+          {t('footer.copyright')}
         </>
       )
     }
@@ -80,3 +80,15 @@ const resolvedLeftText = footerLeftText
     )
   }
 </footer>
+
+<script>
+  // The site is statically generated, so the server-rendered year is only a fallback.
+  function updateFooterYear() {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll('[data-current-year]').forEach((el) => {
+      el.textContent = year;
+    });
+  }
+  // Also fires after each ClientRouter navigation.
+  document.addEventListener('astro:page-load', updateFooterYear);
+</script>
